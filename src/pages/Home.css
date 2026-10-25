@@ -1233,3 +1233,21 @@
     animation: none;
   }
 }
+
+/* Learn section (blog + tutorials) */
+.learn-section {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+}
+
+.learn-section .section-header {
+  margin-bottom: var(--space-2xl);
+}
+
+.learn-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-2xl);
+  margin-top: var(--space-2xl);
+}

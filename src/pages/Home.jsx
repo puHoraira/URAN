@@ -3,8 +3,17 @@ import { Link } from 'react-router-dom'
 import research from '../data/research.js'
 import news from '../data/news.js'
 import projects from '../data/projects.js'
+import { blogs, tutorials } from '../data/posts.js'
+import PostGrid from '../components/PostGrid.jsx'
 import { assetPath } from '../utils/assetPath.js'
 import './Home.css'
+import './Posts.css'
+
+const arrowIcon = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+)
 
 const HERO_TITLE = 'Building UAVs that can perceive, decide, and act in the real world.'
 const HIGHLIGHT = new Set(['perceive,', 'decide,', 'act'])
@@ -21,6 +30,13 @@ function Home() {
   const heroRef = useRef(null)
   const [activeFlight, setActiveFlight] = useState(0)
   const latestNews = news.slice(0, 3)
+  // Newest posts across blog and tutorials, newest first.
+  const latestPosts = [
+    ...blogs.map((post) => ({ ...post, kind: 'blog', path: '/blog' })),
+    ...tutorials.map((post) => ({ ...post, kind: 'tutorials', path: '/tutorials' })),
+  ]
+    .sort((x, y) => new Date(y.date) - new Date(x.date))
+    .slice(0, 6)
   const featuredResearch = research.slice(0, 3)
   const featuredProject = projects[0]
   const flightImages = [
@@ -263,6 +279,26 @@ function Home() {
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Learn: latest blog posts and tutorials in one grid */}
+      <section className="section learn-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Learn with us</span>
+            <h2>Blog &amp; Tutorials</h2>
+            <p className="section-desc">
+              Ideas from our research and hands-on guides to the tools behind intelligent drones.
+            </p>
+          </div>
+
+          <PostGrid posts={latestPosts} showKind />
+
+          <div className="learn-links">
+            <Link to="/blog" className="btn-link">All blog posts {arrowIcon}</Link>
+            <Link to="/tutorials" className="btn-link">All tutorials {arrowIcon}</Link>
           </div>
         </div>
       </section>
