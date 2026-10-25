@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import research from '../data/research.js'
 import news from '../data/news.js'
@@ -6,7 +6,19 @@ import projects from '../data/projects.js'
 import { assetPath } from '../utils/assetPath.js'
 import './Home.css'
 
+const HERO_TITLE = 'Building UAVs that can perceive, decide, and act in the real world.'
+const HIGHLIGHT = new Set(['perceive,', 'decide,', 'act'])
+const SLIDE_MS = 5000
+
+// Moves a soft highlight under the cursor (used by research cards).
+function trackSpotlight(event) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+}
+
 function Home() {
+  const heroRef = useRef(null)
   const [activeFlight, setActiveFlight] = useState(0)
   const latestNews = news.slice(0, 3)
   const featuredResearch = research.slice(0, 3)
@@ -29,29 +41,49 @@ function Home() {
     },
   ]
 
+  // Restart the timer whenever the slide changes (including manual clicks).
   useEffect(() => {
-    const interval = window.setInterval(() => {
+    const timeout = window.setTimeout(() => {
       setActiveFlight((current) => (current + 1) % flightImages.length)
-    }, 5000)
+    }, SLIDE_MS)
 
-    return () => window.clearInterval(interval)
-  }, [flightImages.length])
+    return () => window.clearTimeout(timeout)
+  }, [activeFlight, flightImages.length])
+
+  // Subtle parallax: background and reel follow the cursor.
+  function handleHeroMove(event) {
+    const hero = heroRef.current
+    if (!hero) return
+    const rect = hero.getBoundingClientRect()
+    hero.style.setProperty('--px', ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3))
+    hero.style.setProperty('--py', ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3))
+  }
 
   return (
     <>
       {/* Hero Section */}
-      <section className="hero-section">
+      <section className="hero-section" ref={heroRef} onMouseMove={handleHeroMove}>
         <div className="hero-bg">
           <div className="hero-grid"></div>
           <div className="hero-gradient hero-gradient-1"></div>
           <div className="hero-gradient hero-gradient-2"></div>
+          <div className="hero-scan"></div>
         </div>
 
         <div className="container">
           <div className="hero-content">
 
-            <h1 className="hero-title">
-              Building UAVs that can perceive, decide, and act in the real world.
+            <h1 className="hero-title" aria-label={HERO_TITLE}>
+              {HERO_TITLE.split(' ').map((word, index) => (
+                <span
+                  aria-hidden="true"
+                  key={`${word}-${index}`}
+                  className={`hero-word${HIGHLIGHT.has(word) ? ' hero-word--accent' : ''}`}
+                  style={{ '--i': index }}
+                >
+                  {word}{' '}
+                </span>
+              ))}
             </h1>
 
             <p className="hero-description">
@@ -99,10 +131,11 @@ function Home() {
                 {flightImages.map((image, index) => (
                   <button
                     type="button"
-                    key={image.src}
+                    key={activeFlight === index ? `${image.src}-active-${activeFlight}` : image.src}
                     className={activeFlight === index ? 'is-active' : ''}
                     aria-label={`Show ${image.label}`}
                     onClick={() => setActiveFlight(index)}
+                    style={{ '--slide-ms': `${SLIDE_MS}ms` }}
                   />
                 ))}
               </div>
@@ -125,7 +158,7 @@ function Home() {
 
           <div className="research-focus-grid">
             {featuredResearch.map((area, index) => (
-              <Link className="research-card" key={area.id} to={`/research/${area.id}`}>
+              <Link className="research-card" key={area.id} to={`/research/${area.id}`} onMouseMove={trackSpotlight}>
                 <div className="research-card-number">{String(index + 1).padStart(2, '0')}</div>
                 <div className="research-card-content">
                   <h3>{area.title}</h3>
@@ -147,30 +180,6 @@ function Home() {
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* At a Glance */}
-      <section className="section impact-section">
-        <div className="container">
-          <div className="impact-grid">
-            <div className="stat-card">
-              <div className="stat-value">07</div>
-              <div className="stat-label">Research directions</div>
-              <div className="stat-desc">Across the UAV autonomy stack</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-value">01</div>
-              <div className="stat-label">Active UAV project</div>
-              <div className="stat-desc">Mission-adaptive autonomy platform</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-value">03</div>
-              <div className="stat-label">Autonomy pillars</div>
-              <div className="stat-desc">Perceive, decide, and act</div>
-            </div>
-            
           </div>
         </div>
       </section>
