@@ -1,5 +1,12 @@
 const news = [
   {
+    date: '2026-10-31',
+    type: 'Design meeting',
+    title: 'High-payload drone design meeting with specialists',
+    summary:
+      'URAN meets with specialists to discuss the design of a high-payload drone.',
+  },
+  {
     date: '2026-09-21',
     type: 'Group launch',
     title: 'URAN Research Group launches',
