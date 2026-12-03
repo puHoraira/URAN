@@ -48,7 +48,8 @@ export const mscStudents = [
     role: 'MSc Student',
     focus: 'UAV Navigation Systems',
     image: assetPath('/team/mridul.jpg'),
-    email: 'saifhossain@kaist.ac.kr'
+    email: 'saifhossain@kaist.ac.kr',
+    foundingMember: true
   },
   {
     name: 'Shekh Humaira Sunzida',
@@ -66,7 +67,8 @@ export const bscStudents = [
     image: assetPath('/horaira.png'),
     email: 'mdabu-2021911202@cs.du.ac.bd',
     github: 'https://github.com/puHoraira',
-    portfolio: 'https://puhoraira.github.io/portfolio/#/'
+    portfolio: 'https://puhoraira.github.io/portfolio/#/',
+    foundingMember: true
   },
   {
     name: 'Md Adib Ahsan',
@@ -74,5 +76,6 @@ export const bscStudents = [
     focus: 'Vision and Navigation system',
     image: assetPath('/team/adib.jpg'),
     email: 'adibahsan003@gmail.com',
+    foundingMember: true
   }
 ]

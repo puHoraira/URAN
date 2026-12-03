@@ -90,6 +90,7 @@ function About() {
                   </div>
                   
                   <h3>{student.name}</h3>
+                  {student.foundingMember && <span className="founding-member-tag">Founding Member</span>}
                   <p className="student-focus">{student.focus}</p>
 
                   <div className="student-socials">
@@ -134,6 +135,7 @@ function About() {
                 </div>
                 
                 <h3>{student.name}</h3>
+                {student.foundingMember && <span className="founding-member-tag">Founding Member</span>}
                 <p className="student-focus">{student.focus}</p>
 
                 <div className="student-socials">
