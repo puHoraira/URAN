@@ -80,7 +80,7 @@ function About() {
       {mscStudents.length > 0 && (
         <section className="section students-section">
           <div className="container">
-            <h2 className="simple-title">MSc Student</h2>
+            <h2 className="simple-title">MSc Students</h2>
             <div className="students-grid">
               {mscStudents.map((student) => (
                 <div className="student-card" key={student.name}>
@@ -93,11 +93,13 @@ function About() {
                   <p className="student-focus">{student.focus}</p>
 
                   <div className="student-socials">
-                    <a href={`mailto:${student.email}`} title="Email">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                      </svg>
-                    </a>
+                    {student.email && (
+                      <a href={`mailto:${student.email}`} title="Email">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                      </a>
+                    )}
                     {student.linkedin && (
                       <a href={student.linkedin} title="LinkedIn">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">

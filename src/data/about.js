@@ -49,6 +49,12 @@ export const mscStudents = [
     focus: 'UAV Navigation Systems',
     image: assetPath('/team/mridul.jpg'),
     email: 'saifhossain@kaist.ac.kr'
+  },
+  {
+    name: 'Shekh Humaira Sunzida',
+    role: 'MSc Student',
+    focus: 'Agriculture Sensor and Mapping Designer',
+    email: 'sunzidahumaira.311@gmail.com'
   }
 ]
 
@@ -64,7 +70,7 @@ export const bscStudents = [
   {
     name: 'Md Adib Ahsan',
     role: 'BSc Student',
-    focus: 'Computer Vision for Drones',
+    focus: 'Vision and Navigation system',
     image: assetPath('/team/adib.jpg'),
     email: 'adibahsan003@gmail.com',
   }
