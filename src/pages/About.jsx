@@ -156,6 +156,13 @@ function About() {
                       </svg>
                     </a>
                   )}
+                  {student.portfolio && (
+                    <a href={student.portfolio} title="Portfolio" target="_blank" rel="noopener noreferrer">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+                      </svg>
+                    </a>
+                  )}
                   {student.facebook && (
                     <a href={student.facebook} title="Facebook">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">

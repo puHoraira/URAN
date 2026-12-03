@@ -65,7 +65,8 @@ export const bscStudents = [
     focus: 'Autonomous Flight Control',
     image: assetPath('/horaira.png'),
     email: 'mdabu-2021911202@cs.du.ac.bd',
-    github: 'https://github.com/puHoraira'
+    github: 'https://github.com/puHoraira',
+    portfolio: 'https://puhoraira.github.io/portfolio/#/'
   },
   {
     name: 'Md Adib Ahsan',
